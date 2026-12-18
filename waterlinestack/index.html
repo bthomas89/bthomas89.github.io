@@ -60,6 +60,15 @@ table{border-collapse:collapse;font-size:13.5px;width:100%}
 th,td{text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 th{font-weight:600;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
 td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+details>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+details>summary::-webkit-details-marker{display:none}
+details>summary .more{font-size:13px;font-weight:500;color:var(--s1);white-space:nowrap}
+details>summary .more::after{content:" ▾"}
+details[open]>summary .more::after{content:" ▴"}
+details[open]>summary .more{font-size:0}
+details[open]>summary .more::before{content:"Hide";font-size:13px}
+details>summary:focus-visible{outline:2px solid var(--s1);outline-offset:3px}
+.foldbody{display:flex;flex-direction:column;gap:14px;padding-top:14px}
 </style>
 </head>
 <body>
@@ -83,7 +92,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
 
 <section>
   <h2>2. One waterline</h2>
-  <p>Aft to forward: run, midbody, entrance. Each end has its own <span class="f">a</span> and its own length. The length is a fraction of the distance from that end's fair end line (section 5) to midship, so 1.0 means no parallel midbody on that side.</p>
+  <p>Aft to forward: run, midbody, entrance. Each end has its own <span class="f">a</span> and its own length. The length is a fraction of the distance from that end's fair end line (section 4) to midship, so 1.0 means no parallel midbody on that side.</p>
   <div class="fig">
     <div class="plot" id="p2"></div>
     <div class="key"><span><i style="border-color:var(--s1)"></i>run</span><span><i style="border-color:var(--ref)"></i>midbody</span><span><i style="border-color:var(--s2)"></i>entrance</span></div>
@@ -105,7 +114,7 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
   <p><span class="f">p</span> is how far the bulb sticks out at this height: how far the stem stands forward of the <b>neck</b>, the aft-most point of the stem above it. Above the bulb <span class="f">p</span> = 0 and only a 0.3 m stem radius is left. <span class="f">k</span> is one fitted number for the whole ship, metres of half-breadth per metre of protrusion: with <span class="f">k</span> = 0.5, a bulb standing 5 m out is 0.3 + 2.5 = 2.8 m half-breadth there.</p>
   <p>The nose reaches b<sub>n</sub> 1.5 b<sub>n</sub> aft of its tip, and its bulb part fades out over 2.5 <span class="f">p</span> behind that, so the waterline can neck in. The entrance sits on top of it:</p>
   <div class="formula">y = y<sub>m</sub> · (N + (1 − N) · F(t; a<sub>ent</sub>)),&nbsp;&nbsp; N = nose half-breadth / y<sub>m</sub></div>
-  <p>Near the end F ≈ 0 and the nose is the waterline; toward the midbody F → 1 and the entrance takes over. The entrance is measured from the <b>fair stem</b>: the stem with the bulb taken out (below the neck, a vertical line), smoothed over height. Near the end the waterline is stretched forward to reach the bulb's tip (section 5).</p>
+  <p>Near the end F ≈ 0 and the nose is the waterline; toward the midbody F → 1 and the entrance takes over. The entrance is measured from the <b>fair stem</b>: the stem with the bulb taken out (below the neck, a vertical line), smoothed over height. Near the end the waterline is stretched forward to reach the bulb's tip (section 4).</p>
   <div class="fig">
     <div class="plot" id="p3"></div>
     <div class="key"><span><i style="border-color:var(--s1)"></i>waterline</span><span><i class="d" style="border-color:var(--s3)"></i>nose and bulb part</span><span><i class="d" style="border-color:var(--s2)"></i>entrance from the fair stem, no stretch</span></div>
@@ -121,35 +130,8 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
 </section>
 
 <section>
-  <h2>4. The stern: long hull, trimmed</h2>
-  <p>Above the transom corner the waterline does not start at the transom. It starts on the centreline further aft, where the counter's profile would reach if it carried on, and the run curve is measured from there. Cutting at the transom plane gives the hard corner. The transom breadth is a result.</p>
-  <div class="fig">
-    <div class="plot" id="p4"></div>
-    <div class="key"><span><i style="border-color:var(--s1)"></i>waterline, as trimmed</span><span><i class="d" style="border-color:var(--ref)"></i>long hull aft of the transom (cut away)</span></div>
-    <div class="ctl">
-      <label for="e4">Start aft of the transom <output id="e4o"></output><input type="range" id="e4" min="0" max="24" step="0.5" value="12"></label>
-      <label for="ar4">a, run <output id="ar4o"></output><input type="range" id="ar4" min="-0.9" max="1" step="0.02" value="0"></label>
-      <label for="fr4">Run length <output id="fr4o"></output><input type="range" id="fr4" min="0.3" max="0.95" step="0.01" value="0.7"></label>
-    </div>
-    <div class="read"><div><span>Transom half-breadth at this height</span> <b id="r4t"></b></div></div>
-    <div class="cap">True scale. The start point is not fitted: it follows the counter's direction at the corner and grows with height, to at most 0.12 × LBP (24 m here) at the deck. With the start at 0 the waterline closes on the centreline at the transom, as a cruiser stern does.</div>
-  </div>
-  <p>Below the transom corner (skeg, boss, aperture top, counter) no waterline ends in a knife edge. Each one is at least 0.9 m wide; this least half-breadth fades out over the last 1 m below the corner. The run joins it with a fillet, and the aft end is rounded in to the centreline over 1 × that half-breadth.</p>
-  <div class="formula">y = (y<sub>run</sub><sup>4</sup> + w<sup>4</sup>)<sup>1/4</sup>,&nbsp;&nbsp; w = 0.9 m</div>
-  <div class="fig">
-    <div class="plot" id="p5"></div>
-    <div class="key"><span><i style="border-color:var(--s1)"></i>waterline, blunt aft end</span><span><i class="d" style="border-color:var(--s2)"></i>run curve alone</span></div>
-    <div class="ctl">
-      <label for="ar5">a, run <output id="ar5o"></output><input type="range" id="ar5" min="-0.9" max="1" step="0.02" value="0.5"></label>
-      <label for="fr5">Run length <output id="fr5o"></output><input type="range" id="fr5" min="0.3" max="0.95" step="0.01" value="0.7"></label>
-    </div>
-    <div class="cap">The aft 40 m of a low waterline; half-breadth stretched about 3 ×. The fillet matters most where the run curve is hollow (a above 1). Where the run is already wider than 0.9 m it adds almost nothing.</div>
-  </div>
-</section>
-
-<section>
-  <h2>5. The stack: numbers that change with height</h2>
-  <p>The four numbers of section 2 are not single values. Each is a smooth curve over height. Here each <span class="f">a</span> simply runs straight from a keel value to a deck value; in the real fit each is a spline with five coefficients, and the two lengths vary the same way.</p>
+  <h2>4. The stack: numbers that change with height</h2>
+  <p>The four numbers of section 2 are not single values. Each is a smooth curve over height. Here each <span class="f">a</span> simply runs straight from a keel value to a deck value; in the real fit each is a spline with seven coefficients, and the two lengths vary the same way.</p>
   <p>The ends of each waterline come from the profile, and a profile has corners: the sternframe top, the transom corner, the bulb top. If each waterline measured its run and entrance from its own profile crossing, every corner would put a corner into every station of the run or entrance at that height. So the run and the entrance are measured from <b>fair end lines</b>: the profile smoothed over height, with the bulb taken out of the stem. Near each end the waterline is stretched to its real end. Forward, that is the stem with the smoothed bulb, so every nose closes on the centreline; it stays within about 0.6 m of the STEM trace.</p>
   <div class="fig">
     <label class="tog" for="fair6"><input type="checkbox" id="fair6" checked> Fair end lines and end stretch <span>(off: each waterline from its own profile crossing)</span></label>
@@ -172,28 +154,106 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
   </div>
 </section>
 
+<section class="fold">
+<details id="sec5">
+  <summary><h2>5. The stern: long hull, trimmed</h2><span class="more">Show</span></summary>
+  <div class="foldbody">
+  <p>Above the transom corner the waterline does not start at the transom. It starts on the centreline further aft, where the counter's profile would reach if it carried on, and the run curve is measured from there. Cutting at the transom plane gives the hard corner. The transom breadth is a result.</p>
+  <div class="fig">
+    <div class="plot" id="p4"></div>
+    <div class="key"><span><i style="border-color:var(--s1)"></i>waterline, as trimmed</span><span><i class="d" style="border-color:var(--ref)"></i>long hull aft of the transom (cut away)</span></div>
+    <div class="ctl">
+      <label for="e4">Start aft of the transom <output id="e4o"></output><input type="range" id="e4" min="0" max="24" step="0.5" value="12"></label>
+      <label for="ar4">a, run <output id="ar4o"></output><input type="range" id="ar4" min="-0.9" max="1" step="0.02" value="0"></label>
+      <label for="fr4">Run length <output id="fr4o"></output><input type="range" id="fr4" min="0.3" max="0.95" step="0.01" value="0.7"></label>
+    </div>
+    <div class="read"><div><span>Transom half-breadth at this height</span> <b id="r4t"></b></div></div>
+    <div class="cap">True scale. The start point is not fitted: it follows the counter's direction at the corner and grows with height, to at most 0.12 × LBP (24 m here) at the deck. With the start at 0 the waterline closes on the centreline at the transom, as a cruiser stern does.</div>
+  </div>
+  <p>Below the transom corner (skeg, boss, aperture top, counter) no waterline ends in a knife edge. Each one is at least <span class="f">w</span> wide. <span class="f">w</span> is read, not fitted: the aft-most low waterline, if it ends within 6 m of the stern, extended to the stern profile (one value per ship), else 0.9 m. It fades out over the last 1 m below the corner. The run joins it with a fillet, and the aft end is rounded in to the centreline over 1 × <span class="f">w</span>.</p>
+  <div class="formula">y = (y<sub>run</sub><sup>4</sup> + w<sup>4</sup>)<sup>1/4</sup>,&nbsp;&nbsp; w from the aft waterline, else 0.9 m</div>
+  <div class="fig">
+    <div class="plot" id="p5"></div>
+    <div class="key"><span><i style="border-color:var(--s1)"></i>waterline, blunt aft end</span><span><i class="d" style="border-color:var(--s2)"></i>run curve alone</span></div>
+    <div class="ctl">
+      <label for="ar5">a, run <output id="ar5o"></output><input type="range" id="ar5" min="-0.9" max="1" step="0.02" value="0.5"></label>
+      <label for="fr5">Run length <output id="fr5o"></output><input type="range" id="fr5" min="0.3" max="0.95" step="0.01" value="0.7"></label>
+    </div>
+    <div class="cap">The aft 40 m of a low waterline, with w = 0.9 m; half-breadth stretched about 3 ×. The fillet matters most where the run curve is hollow (a above 1). Where the run is already wider than w it adds almost nothing.</div>
+  </div>
+  </div>
+</details>
+</section>
+
+<section class="fold">
+<details id="sec6">
+  <summary><h2>6. A bulb the profile does not show</h2><span class="more">Show</span></summary>
+  <div class="foldbody">
+  <p>Some bow bulbs do not stand forward of the stem: the nose is flush with a vertical stem, so <span class="f">p</span> = 0 and section 3 makes no bulb. Some sterns carry a bulb round the boss. Neither shows in the profile. The user marks the SECTION that cuts the bulb (the Bulb section tick on the Plan tab; its name ends in BULB), at most one per end.</p>
+  <p>The stack reads that section's <b>waist</b>: going up, the height where the half-breadth falls furthest below the most it has reached lower down. It must fall by at least 0.2 m, or the stack stops. Below the waist is the bulb. One fitted factor per bulb scales it.</p>
+  <p><b>Bow.</b> <span class="f">h(z)</span> is the section's half-breadth over the waist's, below the waist. It is added to the nose, from 0 at the nose to full at the section, then faded out behind it. Multiplied out, the bulb only fills the part of the breadth the waterline has not already used:</p>
+  <div class="formula">N → N + (1 − N) · k′ · h(z) · g(s) / y<sub>m</sub>,&nbsp;&nbsp; added half-breadth = k′ · h · g · (1 − y<sub>0</sub> / y<sub>m</sub>)</div>
+  <p><span class="f">s</span> is the distance aft of the nose and <span class="f">y<sub>0</sub></span> the waterline without the bulb. <span class="f">g</span> is a quarter ellipse from 0 at the nose to 1 at the section, a distance <span class="f">D</span> (at least 1 m). Behind the section it falls to 0 (cos²) over <span class="f">L</span>, which is <span class="f">D</span> at the bulb's widest. <span class="f">k′</span> is the bulb factor of section 3 (k / 0.5), used this way only where the stem does not protrude.</p>
+  <div class="fig">
+    <div class="pair">
+      <div><div class="sub">The marked section, x = nose − D</div><div class="plot" id="p9a"></div></div>
+      <div><div class="sub">One waterline, at the height picked</div><div class="plot" id="p9b"></div></div>
+    </div>
+    <div class="key"><span><i style="border-color:var(--ink)"></i>traced section</span><span><i style="border-color:var(--s1)"></i>hull with the bulb</span><span><i class="d" style="border-color:var(--ref)"></i>hull without it</span><span><i class="d" style="border-color:var(--s2)"></i>height picked</span></div>
+    <div class="ctl">
+      <label for="kb9">k′, bulb factor <output id="kb9o"></output><input type="range" id="kb9" min="0" max="2" step="0.02" value="1"></label>
+      <label for="d9">D, nose to section <output id="d9o"></output><input type="range" id="d9" min="1" max="15" step="0.5" value="6"></label>
+      <label for="z9">Height z <output id="z9o"></output><input type="range" id="z9" min="0.5" max="12" step="0.1" value="4.5"></label>
+    </div>
+    <div class="read"><div><span>Waist</span> <b id="r9w"></b></div><div><span>Bulb breadth h at z</span> <b id="r9h"></b></div><div><span>Added at the section</span> <b id="r9a"></b></div><div><span>Fades out over L</span> <b id="r9l"></b></div><div><span>k′ that meets the trace at the bulb's widest</span> <b id="r9k"></b></div></div>
+    <div class="cap">Left: half-breadth against height at the marked station, breadth stretched about 3 ×. Right: the forward 26 m of the waterline at the height picked, true scale in x, breadth stretched about 3 ×. h is measured over the waist's half-breadth, and the hull without the bulb is narrower than that at the bulb's height. So with k′ = 1 the hull at the section falls short of the trace by about that difference; the fit sets k′ from all the data, the deadweight scale included.</div>
+  </div>
+  <p><b>Stern.</b> The section's half-breadth below the waist, <span class="f">s(z)</span>, becomes a least half-breadth, like <span class="f">w</span> in section 5. It is the same at every x, so it reads as a fuller low run carried forward until the run is wider. The rounding at the stern stays sized by <span class="f">w<sub>0</sub></span>, the skeg's own width, so the bulb ends bluntly.</p>
+  <div class="formula">w(z) = (w<sub>0</sub><sup>4</sup> + (k<sub>a</sub> · s(z))<sup>4</sup>)<sup>1/4</sup>,&nbsp;&nbsp; at most 0.9 y<sub>m</sub></div>
+  <p>Above the waist, <span class="f">s</span> is held at the waist's half-breadth and eased to 0 (smoothstep) by the height where the section is back out to the bulb's widest breadth. Cut off at the waist instead, the least half-breadth falls by the waist's breadth within about 1 m of height: the hull pinches in at the waist and the waterlines crease there. Untick the box to see it. <span class="f">k<sub>a</sub></span> is one more fitted number.</p>
+  <div class="fig">
+    <label class="tog" for="ease10"><input type="checkbox" id="ease10" checked> Eased above the waist <span>(off: cut at the waist, the first try)</span></label>
+    <div class="pair">
+      <div><div class="sub">The marked section, 8 m forward of the stern</div><div class="plot" id="p10a"></div></div>
+      <div><div class="sub">One waterline, at the height picked</div><div class="plot" id="p10b"></div></div>
+    </div>
+    <div class="key"><span><i style="border-color:var(--ink)"></i>traced section</span><span><i style="border-color:var(--s1)"></i>hull with the bulb</span><span><i class="d" style="border-color:var(--ref)"></i>hull without it</span><span><i class="d" style="border-color:var(--s2)"></i>height picked</span><span><i class="d" style="border-color:var(--s3)"></i>least half-breadth w at that height (right)</span></div>
+    <div class="ctl">
+      <label for="ka10">k<sub>a</sub>, stern bulb factor <output id="ka10o"></output><input type="range" id="ka10" min="0" max="2" step="0.02" value="1"></label>
+      <label for="z10">Height z <output id="z10o"></output><input type="range" id="z10" min="0.5" max="14" step="0.1" value="9"></label>
+    </div>
+    <div class="read"><div><span>Waist</span> <b id="r10w"></b></div><div><span>Eased from z<sub>w</sub> to</span> <b id="r10t"></b></div><div><span>s at z</span> <b id="r10s"></b></div><div><span>Least half-breadth w at z</span> <b id="r10m"></b></div></div>
+    <div class="cap">Left: half-breadth against height at the marked station, breadth stretched about 3 ×. Right: the aft 40 m of the waterline at the height picked, breadth stretched about 3 ×. The waterline can be no narrower than the green line, w at this height, at any x; it runs along it from the stern until the run is wider. Below the waist w is the section's own half-breadth (× k<sub>a</sub>), so the section is matched there; higher up it falls back to the skeg's 0.9 m, then to 0 at the transom corner. With the box off and the height just above the waist, w drops at once and the hull falls inside the trace: that is the pinch.</div>
+  </div>
+  </div>
+</details>
+</section>
+
 <section>
   <h2>Where each number comes from</h2>
   <div class="tw"><table>
     <thead><tr><th>Number</th><th>Source</th><th>Count</th></tr></thead>
     <tbody>
-      <tr><td>a, run and a, entrance, over height</td><td>Fitted to the traces and the deadweight scale</td><td class="n">2 × 5</td></tr>
-      <tr><td>Run length and entrance length, over height</td><td>Fitted; a flat-of-side trace fixes them where there is one</td><td class="n">2 × 5</td></tr>
-      <tr><td>k, bulb fullness</td><td>Fitted, mostly by the deadweight scale</td><td class="n">1</td></tr>
+      <tr><td>a, run and a, entrance, over height</td><td>Fitted to the traces and the deadweight scale</td><td class="n">2 × 7</td></tr>
+      <tr><td>Run length and entrance length, over height</td><td>Fitted; a flat-of-side trace fixes them where there is one</td><td class="n">2 × 7</td></tr>
+      <tr><td>k, bulb fullness; with a bow BULB section and no protruding stem, its factor k′ instead</td><td>Fitted, mostly by the deadweight scale</td><td class="n">1</td></tr>
+      <tr><td>k<sub>a</sub>, stern bulb factor</td><td>Fitted; only with a stern BULB section</td><td class="n">0 or 1</td></tr>
       <tr><td>Ends of each waterline, bulb protrusion</td><td>Read from the STERN, TRANSOM and STEM traces</td><td class="n">not fitted</td></tr>
       <tr><td>Fair end lines</td><td>The profile smoothed over height, bulb taken out</td><td class="n">not fitted</td></tr>
-      <tr><td>Midbody half-breadth at each height</td><td>Read from the midship section (the idealized one once ImportPlan has made it); never narrower going up</td><td class="n">not fitted</td></tr>
-      <tr><td>Stem radius 0.3 m, nose length 1.5 × b<sub>n</sub>, bulb fade 2.5 × protrusion, protrusion smoothing σ 0.5 m, end-line smoothing σ 1 m, stretch zone 6 m or 2.5 × the stretch, least half-breadth 0.9 m up to the transom corner (faded over 1 m, fillet power 4), long-hull cap 0.12 LBP</td><td>Assumed constants</td><td class="n">not fitted</td></tr>
+      <tr><td>Midbody half-breadth at each height</td><td>Read from the midship section (the idealized one once ImportPlan has made it); without an MS, built from B and the bilge radius of a low waterline that crosses midship; never narrower going up</td><td class="n">not fitted</td></tr>
+      <tr><td>Least aft half-breadth w</td><td>The aft-most low waterline extended to the stern, else 0.9 m</td><td class="n">not fitted</td></tr>
+      <tr><td>Section bulb shape h(z), s(z), D, L</td><td>Read from the BULB section's waist</td><td class="n">not fitted</td></tr>
+      <tr><td>Stem radius 0.3 m, nose length 1.5 × b<sub>n</sub>, bulb fade 2.5 × protrusion, protrusion smoothing σ 0.5 m, end-line smoothing σ 1 m, stretch zone 6 m or 2.5 × the stretch, least half-breadth faded over 1 m below the transom corner, fillet power 4, long-hull cap 0.12 LBP; section bulb: waist at least 0.2 m, D at least 1 m, fade over 1 × L</td><td>Assumed constants</td><td class="n">not fitted</td></tr>
     </tbody>
   </table></div>
-  <p class="cap">What the fit scores: trace points (WL, TANKTOP, DECK; of a SECTION only the outboard-most point in each 0.1 m of height), the flat of side, the deadweight scale (displacement, TPC, MTC, LCB, each against its Circ.1229 tolerance), smoothness of the four functions, and no tumblehome unless the traces show it.</p>
-  <p class="cap">Updated 2026-11-11</p>
+  <p class="cap">29 fitted numbers, 30 with a stern bulb. What the fit scores: trace points (WL, the tank top among them, DECK; of a SECTION only the outboard-most point in each 0.1 m of height), the flat of side, the deadweight scale (displacement, TPC, MTC, LCB, each against its Circ.1229 tolerance), TANK capacities where the plan gives them, smoothness of the four functions, and no tumblehome unless the traces show it (a bulb's waist is left out of that check).</p>
+  <p class="cap">Updated 2026-12-04</p>
 </section>
 </div>
 
 <script>
 // constants as CFG in dev/wlstack.py
-const K={STEM_R:.3,NOSE_L:1.5,FADE:2.5,SKEG_W:.9,SK_R:1,SKEG_FADE:1,FILLET_N:4,END_S:1,END_W:6,END_WK:2.5,BULB_S:.5};
+const K={STEM_R:.3,NOSE_L:1.5,FADE:2.5,SKEG_W:.9,SK_R:1,SKEG_FADE:1,FILLET_N:4,END_S:1,END_W:6,END_WK:2.5,BULB_S:.5,BULB_FADE_S:1,BULB_DMIN:1};
 const clip=(v,a,b)=>Math.min(b,Math.max(a,v));
 const F=(t,a)=>1-(1-clip(t,0,1)**a)**2;
 const ss=t=>{t=clip(t,0,1);return t*t*(3-2*t);};          // smoothstep
@@ -202,7 +262,8 @@ const val=id=>parseFloat($(id).value);
 const aOf=id=>10**val(id);
 
 // one waterline, same as Ship.y() in dev/wlstack.py. f: xa xe xf (real ends), xr xas xfs (fair
-// end lines), dA dF (end stretch), wA wF (zones), xms ym ar ae fr fe bn pr sw, trim
+// end lines), dA dF (end stretch), wA wF (zones), xms ym ar ae fr fe bn pr sw, trim;
+// section bulbs: sw0 (skeg width alone; sw then includes a stern bulb), hbf Dbf Lbf (bow)
 function parts(x,f){
   const xpa=f.xas+f.fr*(f.xms-f.xas), xpf=f.xfs-f.fe*(f.xfs-f.xms);
   // run: from the fair end line, stretched near the end to reach the real end
@@ -210,8 +271,8 @@ function parts(x,f){
   const run=f.ym*F((xqa-f.xr)/Math.max(xpa-f.xr,1e-6),f.ar);
   let yr=run;
   if(f.sw>0){                                                   // blunt aft end: fillet, rounded in at x_a
-    const n=K.FILLET_N; yr=(yr**n+f.sw**n)**(1/n);
-    const tau=clip((x-f.xa)/(K.SK_R*f.sw),0,1); yr*=Math.sqrt(Math.max(1-(1-tau)**2,0));}
+    const n=K.FILLET_N, r=K.SK_R*(f.sw0??f.sw); yr=(yr**n+f.sw**n)**(1/n);
+    if(r>1e-6){const tau=clip((x-f.xa)/r,0,1); yr*=Math.sqrt(Math.max(1-(1-tau)**2,0));}}
   // entrance: from the fair stem, stretched near the end to reach the bulb's nose x_F
   const bn=Math.min(f.bn,.9*f.ym);
   const xF=f.xfs+f.dF, xqe=x-f.dF*ss((x-xF+f.wF)/f.wF);
@@ -222,6 +283,10 @@ function parts(x,f){
   const fade=Math.cos(.5*Math.PI*clip(d/Math.max(K.FADE*f.pr,1e-6),0,1))**2;
   const keep=Math.min(K.STEM_R,bn)/Math.max(bn,1e-6);
   N*=keep+(1-keep)*fade;
+  if(f.hbf>0){                                                  // bow section bulb on top of the nose
+    const s=xF-x, u=Math.max(s/f.Dbf,0);
+    const g=u<=1?Math.sqrt(Math.max(1-(1-u)**2,0)):Math.cos(.5*Math.PI*clip((s-f.Dbf)/Math.max(K.BULB_FADE_S*f.Lbf,1e-6),0,1))**2;
+    N=N+(1-N)*clip(f.hbf*g/f.ym,0,.9);}
   const ent=f.ym*F(te,f.ae), ye=x<xF?f.ym*(N+(1-N)*F(te,f.ae)):0;
   const lo=f.trim===false?f.xe:f.xa;
   const out=x<lo-1e-9||x>f.xf+1e-9;
@@ -246,10 +311,12 @@ function plot(id,c){
   s+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${Y(c.y0)}" y2="${Y(c.y0)}" style="stroke:var(--ref)"/>`;
   s+=`<text x="2" y="11">${c.yl}</text><text x="${m.l+pw/2}" y="${H-4}" text-anchor="middle">${c.xl}</text>`;
   for(const v of c.vl||[]) s+=`<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${Y(v.y0??c.y0)}" y2="${Y(v.y1??c.y1)}" style="stroke:${v.c||'var(--ref)'}" stroke-width="${v.w||1}" ${v.solid?'':'stroke-dasharray="3 4"'}/>`;
+  s+=`<clipPath id="clip_${id}"><rect x="${m.l}" y="${m.t-2}" width="${pw}" height="${ph+2}"/></clipPath><g clip-path="url(#clip_${id})">`;
   for(const r of c.series){
     if(!r.pts.length) continue;
     const d=r.pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
     s+=`<path d="${d}" fill="none" style="stroke:${r.c}" stroke-width="${r.w||2}" ${r.dash?'stroke-dasharray="6 4"':''} stroke-linejoin="round" stroke-linecap="round"/>`;}
+  s+=`</g>`;
   for(const n of c.notes||[]) s+=`<text class="note" x="${X(n.x)}" y="${Y(n.y)}" text-anchor="${n.a||'middle'}">${n.t}</text>`;
   s+=`<g class="hov"></g></svg>`;
   el.innerHTML=s; el._g={X,Y,m,pw,ph,W};
@@ -326,7 +393,7 @@ function d5(){
   const fn=x=>wl(x,f);
   plot('p5',{x0:0,x1:40,y0:0,y1:8,h:170,xt:[0,10,20,30,40],yt:[0,.9,4,8],xl:'x from the aft end at this height (m)',yl:'half-breadth (m)',
     aria:'Low waterline with the blunt aft end',
-    series:[{pts:samp(0,40,x=>Math.min(parts(x,f).run,8)),c:'var(--s2)',w:1.5,dash:1},{pts:samp(0,40,x=>Math.min(fn(x),8),240),c:'var(--s1)',w:2.5}],
+    series:[{pts:samp(0,40,x=>parts(x,f).run),c:'var(--s2)',w:1.5,dash:1},{pts:samp(0,40,fn,240),c:'var(--s1)',w:2.5}],
     hover:{fn,fmt:tipXY}});
 }
 
@@ -385,11 +452,76 @@ function d6(){
     vl:[{x:0}],
     series:[...[3,10,20,35,55,100].map(x=>sec(x,-1)),...[100,150,170,185,195,203].map(x=>sec(x,1))]});
 }
-const draws=[d1,d2,d3,d4,d5,d6];
+// ---- section bulbs (Ship.__init__ bulb_profile, _f): the waist of a marked section on the
+// 0.1 m grid, then h(z) (bow) and s(z) (stern), smoothed over BULB_S
+const lgmix=(z,a0,a1)=>Math.exp(Math.log(a0)*(1-z/D)+Math.log(a1)*z/D);
+const smax=(...v)=>v.reduce((a,b)=>a+b**8,0)**(1/8);                 // a smooth maximum, for the example traces
+const ell=(z,zc,r,b)=>Math.abs(z-zc)<r?b*Math.sqrt(1-((z-zc)/r)**2):0;
+function waist(ys){
+  let run=-1e9,best=-1,iw=0;const rm=ys.map((y,i)=>{run=Math.max(run,y);if(run-y>best){best=run-y;iw=i;}return run;});
+  let it=ys.findIndex((y,i)=>i>iw&&y>=rm[iw]);if(it<0)it=ys.length-1;
+  return {iw,zw:ZG[iw],yw:ys[iw],drop:best,zt:ZG[it]};
+}
+function bulbProfile(ys,ease){
+  const w=waist(ys), span=Math.max(w.zt-w.zw,1e-6);
+  const h=smoothArr(ys.map((y,i)=>i<=w.iw?Math.max(y-w.yw,0):0),K.BULB_S);
+  const s=smoothArr(ys.map((y,i)=>i<=w.iw?y:ease?w.yw*(1-ss((ZG[i]-w.zw)/span)):0),K.BULB_S);
+  return {...w,h,s};
+}
+const zline=(z,x1)=>({pts:[[0,z],[x1,z]],c:'var(--s2)',w:1.25,dash:1});
+const secPlot=(id,x1,ser,aria)=>plot(id,{x0:0,x1,y0:0,y1:18.5,h:300,xt:x1>6?[0,2,4,6,8]:[0,2,4,6],yt:[0,6,12,18],xl:'half-breadth (m)',yl:'height (m)',aria,series:ser,
+  hover:null});
+function d9(){
+  // bow: vertical stem at x 200 (no protrusion), the marked section D aft of it
+  const kb=val('kb9'),Dn=Math.max(val('d9'),K.BULB_DMIN),z=val('z9'),xs=200-Dn;
+  $('kb9o').textContent=f2(kb);$('d9o').textContent=m1(Dn);$('z9o').textContent=m1(z);
+  const fz=(i,hb)=>mk({ae:lgmix(ZG[i],2.2,.9),fe:.55,hbf:hb,Dbf:Dn,Lbf:Dn});
+  const y0=ZG.map((_,i)=>wl(xs,fz(i,0)));
+  const ys=ZG.map((zz,i)=>smax(ell(zz,4,4,3.2),y0[i]+.1,.5));     // the traced section
+  const b=bulbProfile(ys,false), y1=ZG.map((_,i)=>wl(xs,fz(i,kb*b.h[i])));
+  const i=zi(z), f0=fz(i,0), f1=fz(i,kb*b.h[i]);
+  $('r9w').textContent=`z ${b.zw.toFixed(1)} m, ${b.yw.toFixed(2)} m`;$('r9h').textContent=b.h[i].toFixed(2)+' m';
+  $('r9a').textContent=(y1[i]-y0[i]).toFixed(2)+' m';$('r9l').textContent=m1(Dn);
+  const ib=b.h.indexOf(Math.max(...b.h));$('r9k').textContent=f2((ys[ib]-y0[ib])/(b.h[ib]*(1-y0[ib]/16)));
+  const sec=a=>a.map((y,j)=>[y,ZG[j]]);
+  secPlot('p9a',8,[{pts:sec(ys),c:'var(--ink)',w:1.5},{pts:sec(y0),c:'var(--ref)',w:1.5,dash:1},{pts:sec(y1),c:'var(--s1)',w:2.5},zline(z,8)],'Marked bow section with its waist');
+  const fn=x=>wl(x,f1);
+  plot('p9b',{x0:174,x1:200.5,y0:0,y1:7,h:200,xt:[175,180,185,190,195,200],xf:t=>t-200,yt:[0,2,4,6],xl:'x from the nose (m)',yl:'half-breadth (m)',
+    aria:'Bow waterline with and without the section bulb',
+    vl:[{x:xs,y1:6.6,c:'var(--ink)'}],notes:[{x:xs-.4,y:6.2,t:'section',a:'end'}],
+    series:[{pts:samp(174,200,x=>wl(x,f0),260),c:'var(--ref)',w:1.5,dash:1},{pts:samp(174,200,fn,260),c:'var(--s1)',w:2.5}],
+    hover:{fn,fmt:(x,y)=>`${(x-200).toFixed(1)} m from the nose, half-breadth ${y.toFixed(2)} m`}});
+}
+function d10(){
+  // stern: aft end at x 0 at every height, skeg width 0.9 m up to the corner at 11 m
+  const ka=val('ka10'),z=val('z10'),ease=$('ease10').checked,xs=8;
+  $('ka10o').textContent=f2(ka);$('z10o').textContent=m1(z);
+  const w0=ZG.map(zz=>K.SKEG_W*ss((ZC-zz)/K.SKEG_FADE));
+  const fz=(i,sw)=>mk({ar:lgmix(ZG[i],2.6,.9),fr:.7,sw,sw0:w0[i]});
+  const y0=ZG.map((_,i)=>wl(xs,fz(i,w0[i])));
+  const yrun=ZG.map((_,i)=>wl(xs,fz(i,0)));                              // the run alone, no skeg
+  const ys=ZG.map((zz,i)=>smax(ell(zz,4.5,4.5,3),yrun[i]+.45,1));       // the traced section
+  const b=bulbProfile(ys,ease), n=K.FILLET_N;
+  const sw=ZG.map((_,i)=>Math.min((w0[i]**n+(ka*b.s[i])**n)**(1/n),.9*16));
+  const y1=ZG.map((_,i)=>wl(xs,fz(i,sw[i])));
+  const i=zi(z), f0=fz(i,w0[i]), f1=fz(i,sw[i]);
+  $('r10w').textContent=`z ${b.zw.toFixed(1)} m, ${b.yw.toFixed(2)} m`;$('r10t').textContent=ease?`z ${b.zt.toFixed(1)} m`:'cut at the waist';
+  $('r10s').textContent=b.s[i].toFixed(2)+' m';$('r10m').textContent=sw[i].toFixed(2)+' m';
+  const sec=a=>a.map((y,j)=>[y,ZG[j]]);
+  secPlot('p10a',6,[{pts:sec(ys),c:'var(--ink)',w:1.5},{pts:sec(y0),c:'var(--ref)',w:1.5,dash:1},{pts:sec(y1),c:'var(--s1)',w:2.5},zline(z,6)],'Marked stern section with its waist');
+  const fn=x=>wl(x,f1);
+  plot('p10b',{x0:0,x1:40,y0:0,y1:6,h:200,xt:[0,10,20,30,40],yt:[0,2,4,6],xl:'x from the stern at this height (m)',yl:'half-breadth (m)',
+    aria:'Stern waterline with and without the section bulb',
+    vl:[{x:xs,y1:5.6,c:'var(--ink)'}],notes:[{x:xs+.6,y:5.2,t:'section',a:'start'},{x:39,y:Math.min(sw[i]+.25,5.6),t:sw[i]>.05?'w at this height':'',a:'end'}],
+    series:[{pts:[[0,sw[i]],[40,sw[i]]],c:'var(--s3)',w:1.5,dash:1},{pts:samp(0,40,x=>wl(x,f0),240),c:'var(--ref)',w:1.5,dash:1},{pts:samp(0,40,fn,240),c:'var(--s1)',w:2.5}],
+    hover:{fn,fmt:tipXY}});
+}
+const draws=[d1,d2,d3,d4,d5,d6,d9,d10];
 const all=()=>draws.forEach(f=>f());
-[['a1',d1],['ar2',d2],['fr2',d2],['ae2',d2],['fe2',d2],['k3',d3],['p3s',d3],['ae3',d3],['le3',d3],['e4',d4],['ar4',d4],['fr4',d4],['ar5',d5],['fr5',d5],['ar60',d6],['ar61',d6],['ae60',d6],['ae61',d6],['k6s',d6],['fair6',d6]]
+[['a1',d1],['ar2',d2],['fr2',d2],['ae2',d2],['fe2',d2],['k3',d3],['p3s',d3],['ae3',d3],['le3',d3],['e4',d4],['ar4',d4],['fr4',d4],['ar5',d5],['fr5',d5],['ar60',d6],['ar61',d6],['ae60',d6],['ae61',d6],['k6s',d6],['fair6',d6],['kb9',d9],['d9',d9],['z9',d9],['ka10',d10],['z10',d10],['ease10',d10]]
   .forEach(([id,fn])=>$(id).addEventListener('input',fn));
-$('fair6').addEventListener('change',d6);
+$('fair6').addEventListener('change',d6);$('ease10').addEventListener('change',d10);
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)all();}));
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(all,120);});
 all();
 </script>
